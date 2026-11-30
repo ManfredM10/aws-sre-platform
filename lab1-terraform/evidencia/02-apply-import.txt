@@ -1,0 +1,31 @@
+[0m[1maws_vpc.lab: Importing... [id=vpc-0a232d594eec69535][0m
+[0m[1maws_vpc.lab: Import complete [id=vpc-0a232d594eec69535][0m
+[0m[1maws_internet_gateway.lab: Importing... [id=igw-031d1e85ecdb8b036][0m
+[0m[1maws_internet_gateway.lab: Import complete [id=igw-031d1e85ecdb8b036][0m
+[0m[1maws_subnet.this["pub-a"]: Importing... [id=subnet-0ee3f2a4cebdf592f][0m
+[0m[1maws_subnet.this["pub-a"]: Import complete [id=subnet-0ee3f2a4cebdf592f][0m
+[0m[1maws_route_table.public: Importing... [id=rtb-03fe8dd2ee4aa0d68][0m
+[0m[1maws_route_table.public: Import complete [id=rtb-03fe8dd2ee4aa0d68][0m
+[0m[1maws_subnet.this["priv-b"]: Importing... [id=subnet-071a9fd684c3367f5][0m
+[0m[1maws_subnet.this["priv-b"]: Import complete [id=subnet-071a9fd684c3367f5][0m
+[0m[1maws_subnet.this["pub-b"]: Importing... [id=subnet-0debeffc950432537][0m
+[0m[1maws_subnet.this["pub-b"]: Import complete [id=subnet-0debeffc950432537][0m
+[0m[1maws_subnet.this["priv-a"]: Importing... [id=subnet-0013153cb764e498a][0m
+[0m[1maws_subnet.this["priv-a"]: Import complete [id=subnet-0013153cb764e498a][0m
+[0m[1maws_route_table_association.public["pub-a"]: Importing... [id=subnet-0ee3f2a4cebdf592f/rtb-03fe8dd2ee4aa0d68][0m
+[0m[1maws_route_table_association.public["pub-a"]: Import complete [id=subnet-0ee3f2a4cebdf592f/rtb-03fe8dd2ee4aa0d68][0m
+[0m[1maws_route_table_association.public["pub-b"]: Importing... [id=subnet-0debeffc950432537/rtb-03fe8dd2ee4aa0d68][0m
+[0m[1maws_route_table_association.public["pub-b"]: Import complete [id=subnet-0debeffc950432537/rtb-03fe8dd2ee4aa0d68][0m
+[0m[1m[32m
+Apply complete! Resources: 9 imported, 0 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mpublic_route_table_id = "rtb-03fe8dd2ee4aa0d68"
+subnet_ids = {
+  "priv-a" = "subnet-0013153cb764e498a"
+  "priv-b" = "subnet-071a9fd684c3367f5"
+  "pub-a" = "subnet-0ee3f2a4cebdf592f"
+  "pub-b" = "subnet-0debeffc950432537"
+}
+vpc_id = "vpc-0a232d594eec69535"

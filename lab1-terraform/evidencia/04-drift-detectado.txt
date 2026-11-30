@@ -1,0 +1,34 @@
+aws_vpc.lab: Refreshing state... [id=vpc-0a232d594eec69535]
+aws_internet_gateway.lab: Refreshing state... [id=igw-031d1e85ecdb8b036]
+aws_subnet.this["pub-a"]: Refreshing state... [id=subnet-0ee3f2a4cebdf592f]
+aws_subnet.this["pub-b"]: Refreshing state... [id=subnet-0debeffc950432537]
+aws_subnet.this["priv-a"]: Refreshing state... [id=subnet-0013153cb764e498a]
+aws_subnet.this["priv-b"]: Refreshing state... [id=subnet-071a9fd684c3367f5]
+aws_route_table.public: Refreshing state... [id=rtb-03fe8dd2ee4aa0d68]
+aws_route_table_association.public["pub-a"]: Refreshing state... [id=rtbassoc-072e2476dead0465a]
+aws_route_table_association.public["pub-b"]: Refreshing state... [id=rtbassoc-0cd76c0995eff975c]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_subnet.this["priv-b"] will be updated in-place
+  ~ resource "aws_subnet" "this" {
+        id                                             = "subnet-071a9fd684c3367f5"
+      ~ tags                                           = {
+          ~ "Name" = "renombrada-a-mano" -> "priv-b"
+        }
+      ~ tags_all                                       = {
+          ~ "Name" = "renombrada-a-mano" -> "priv-b"
+        }
+        # (21 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

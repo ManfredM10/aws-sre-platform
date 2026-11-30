@@ -1,0 +1,266 @@
+aws_vpc.lab: Preparing import... [id=vpc-0a232d594eec69535]
+aws_vpc.lab: Refreshing state... [id=vpc-0a232d594eec69535]
+aws_internet_gateway.lab: Preparing import... [id=igw-031d1e85ecdb8b036]
+aws_subnet.this["priv-b"]: Preparing import... [id=subnet-071a9fd684c3367f5]
+aws_subnet.this["pub-b"]: Preparing import... [id=subnet-0debeffc950432537]
+aws_subnet.this["priv-a"]: Preparing import... [id=subnet-0013153cb764e498a]
+aws_internet_gateway.lab: Refreshing state... [id=igw-031d1e85ecdb8b036]
+aws_subnet.this["pub-a"]: Preparing import... [id=subnet-0ee3f2a4cebdf592f]
+aws_subnet.this["priv-b"]: Refreshing state... [id=subnet-071a9fd684c3367f5]
+aws_subnet.this["pub-b"]: Refreshing state... [id=subnet-0debeffc950432537]
+aws_subnet.this["pub-a"]: Refreshing state... [id=subnet-0ee3f2a4cebdf592f]
+aws_subnet.this["priv-a"]: Refreshing state... [id=subnet-0013153cb764e498a]
+aws_route_table.public: Preparing import... [id=rtb-03fe8dd2ee4aa0d68]
+aws_route_table.public: Refreshing state... [id=rtb-03fe8dd2ee4aa0d68]
+aws_route_table_association.public["pub-a"]: Preparing import... [id=subnet-0ee3f2a4cebdf592f/rtb-03fe8dd2ee4aa0d68]
+aws_route_table_association.public["pub-b"]: Preparing import... [id=subnet-0debeffc950432537/rtb-03fe8dd2ee4aa0d68]
+aws_route_table_association.public["pub-a"]: Refreshing state... [id=rtbassoc-072e2476dead0465a]
+aws_route_table_association.public["pub-b"]: Refreshing state... [id=rtbassoc-0cd76c0995eff975c]
+
+Terraform will perform the following actions:
+
+  # aws_internet_gateway.lab will be imported
+    resource "aws_internet_gateway" "lab" {
+        arn      = "arn:aws:ec2:us-east-2:224796772664:internet-gateway/igw-031d1e85ecdb8b036"
+        id       = "igw-031d1e85ecdb8b036"
+        owner_id = "224796772664"
+        region   = "us-east-2"
+        tags     = {
+            "Name" = "sre-lab-igw"
+        }
+        tags_all = {
+            "Name" = "sre-lab-igw"
+        }
+        vpc_id   = "vpc-0a232d594eec69535"
+    }
+
+  # aws_route_table.public will be imported
+    resource "aws_route_table" "public" {
+        arn              = "arn:aws:ec2:us-east-2:224796772664:route-table/rtb-03fe8dd2ee4aa0d68"
+        id               = "rtb-03fe8dd2ee4aa0d68"
+        owner_id         = "224796772664"
+        propagating_vgws = []
+        region           = "us-east-2"
+        route            = [
+            {
+                carrier_gateway_id         = null
+                cidr_block                 = "0.0.0.0/0"
+                core_network_arn           = null
+                destination_prefix_list_id = null
+                egress_only_gateway_id     = null
+                gateway_id                 = "igw-031d1e85ecdb8b036"
+                ipv6_cidr_block            = null
+                local_gateway_id           = null
+                nat_gateway_id             = null
+                network_interface_id       = null
+                odb_network_arn            = null
+                transit_gateway_id         = null
+                vpc_endpoint_id            = null
+                vpc_peering_connection_id  = null
+            },
+        ]
+        tags             = {
+            "Name" = "sre-lab-public"
+        }
+        tags_all         = {
+            "Name" = "sre-lab-public"
+        }
+        vpc_id           = "vpc-0a232d594eec69535"
+    }
+
+  # aws_route_table_association.public["pub-a"] will be imported
+    resource "aws_route_table_association" "public" {
+        gateway_id     = null
+        id             = "rtbassoc-072e2476dead0465a"
+        region         = "us-east-2"
+        route_table_id = "rtb-03fe8dd2ee4aa0d68"
+        subnet_id      = "subnet-0ee3f2a4cebdf592f"
+    }
+
+  # aws_route_table_association.public["pub-b"] will be imported
+    resource "aws_route_table_association" "public" {
+        gateway_id     = null
+        id             = "rtbassoc-0cd76c0995eff975c"
+        region         = "us-east-2"
+        route_table_id = "rtb-03fe8dd2ee4aa0d68"
+        subnet_id      = "subnet-0debeffc950432537"
+    }
+
+  # aws_subnet.this["priv-a"] will be imported
+    resource "aws_subnet" "this" {
+        arn                                            = "arn:aws:ec2:us-east-2:224796772664:subnet/subnet-0013153cb764e498a"
+        assign_ipv6_address_on_creation                = false
+        availability_zone                              = "us-east-2a"
+        availability_zone_id                           = "use2-az1"
+        cidr_block                                     = "10.0.11.0/24"
+        customer_owned_ipv4_pool                       = null
+        enable_dns64                                   = false
+        enable_lni_at_device_index                     = 0
+        enable_resource_name_dns_a_record_on_launch    = false
+        enable_resource_name_dns_aaaa_record_on_launch = false
+        id                                             = "subnet-0013153cb764e498a"
+        ipv6_cidr_block                                = null
+        ipv6_cidr_block_association_id                 = null
+        ipv6_native                                    = false
+        map_customer_owned_ip_on_launch                = false
+        map_public_ip_on_launch                        = false
+        network_firewall_connectivity_type             = null
+        outpost_arn                                    = null
+        owner_id                                       = "224796772664"
+        private_dns_hostname_type_on_launch            = "ip-name"
+        region                                         = "us-east-2"
+        tags                                           = {
+            "Name" = "priv-a"
+        }
+        tags_all                                       = {
+            "Name" = "priv-a"
+        }
+        vpc_id                                         = "vpc-0a232d594eec69535"
+    }
+
+  # aws_subnet.this["priv-b"] will be imported
+    resource "aws_subnet" "this" {
+        arn                                            = "arn:aws:ec2:us-east-2:224796772664:subnet/subnet-071a9fd684c3367f5"
+        assign_ipv6_address_on_creation                = false
+        availability_zone                              = "us-east-2b"
+        availability_zone_id                           = "use2-az2"
+        cidr_block                                     = "10.0.12.0/24"
+        customer_owned_ipv4_pool                       = null
+        enable_dns64                                   = false
+        enable_lni_at_device_index                     = 0
+        enable_resource_name_dns_a_record_on_launch    = false
+        enable_resource_name_dns_aaaa_record_on_launch = false
+        id                                             = "subnet-071a9fd684c3367f5"
+        ipv6_cidr_block                                = null
+        ipv6_cidr_block_association_id                 = null
+        ipv6_native                                    = false
+        map_customer_owned_ip_on_launch                = false
+        map_public_ip_on_launch                        = false
+        network_firewall_connectivity_type             = null
+        outpost_arn                                    = null
+        owner_id                                       = "224796772664"
+        private_dns_hostname_type_on_launch            = "ip-name"
+        region                                         = "us-east-2"
+        tags                                           = {
+            "Name" = "priv-b"
+        }
+        tags_all                                       = {
+            "Name" = "priv-b"
+        }
+        vpc_id                                         = "vpc-0a232d594eec69535"
+    }
+
+  # aws_subnet.this["pub-a"] will be imported
+    resource "aws_subnet" "this" {
+        arn                                            = "arn:aws:ec2:us-east-2:224796772664:subnet/subnet-0ee3f2a4cebdf592f"
+        assign_ipv6_address_on_creation                = false
+        availability_zone                              = "us-east-2a"
+        availability_zone_id                           = "use2-az1"
+        cidr_block                                     = "10.0.1.0/24"
+        customer_owned_ipv4_pool                       = null
+        enable_dns64                                   = false
+        enable_lni_at_device_index                     = 0
+        enable_resource_name_dns_a_record_on_launch    = false
+        enable_resource_name_dns_aaaa_record_on_launch = false
+        id                                             = "subnet-0ee3f2a4cebdf592f"
+        ipv6_cidr_block                                = null
+        ipv6_cidr_block_association_id                 = null
+        ipv6_native                                    = false
+        map_customer_owned_ip_on_launch                = false
+        map_public_ip_on_launch                        = true
+        network_firewall_connectivity_type             = null
+        outpost_arn                                    = null
+        owner_id                                       = "224796772664"
+        private_dns_hostname_type_on_launch            = "ip-name"
+        region                                         = "us-east-2"
+        tags                                           = {
+            "Name" = "pub-a"
+        }
+        tags_all                                       = {
+            "Name" = "pub-a"
+        }
+        vpc_id                                         = "vpc-0a232d594eec69535"
+    }
+
+  # aws_subnet.this["pub-b"] will be imported
+    resource "aws_subnet" "this" {
+        arn                                            = "arn:aws:ec2:us-east-2:224796772664:subnet/subnet-0debeffc950432537"
+        assign_ipv6_address_on_creation                = false
+        availability_zone                              = "us-east-2b"
+        availability_zone_id                           = "use2-az2"
+        cidr_block                                     = "10.0.2.0/24"
+        customer_owned_ipv4_pool                       = null
+        enable_dns64                                   = false
+        enable_lni_at_device_index                     = 0
+        enable_resource_name_dns_a_record_on_launch    = false
+        enable_resource_name_dns_aaaa_record_on_launch = false
+        id                                             = "subnet-0debeffc950432537"
+        ipv6_cidr_block                                = null
+        ipv6_cidr_block_association_id                 = null
+        ipv6_native                                    = false
+        map_customer_owned_ip_on_launch                = false
+        map_public_ip_on_launch                        = true
+        network_firewall_connectivity_type             = null
+        outpost_arn                                    = null
+        owner_id                                       = "224796772664"
+        private_dns_hostname_type_on_launch            = "ip-name"
+        region                                         = "us-east-2"
+        tags                                           = {
+            "Name" = "pub-b"
+        }
+        tags_all                                       = {
+            "Name" = "pub-b"
+        }
+        vpc_id                                         = "vpc-0a232d594eec69535"
+    }
+
+  # aws_vpc.lab will be imported
+    resource "aws_vpc" "lab" {
+        arn                                  = "arn:aws:ec2:us-east-2:224796772664:vpc/vpc-0a232d594eec69535"
+        assign_generated_ipv6_cidr_block     = false
+        cidr_block                           = "10.0.0.0/16"
+        default_network_acl_id               = "acl-0ac89b9fe01526f09"
+        default_route_table_id               = "rtb-0284efb717293f7c4"
+        default_security_group_id            = "sg-0b7fe0315cd2cf867"
+        dhcp_options_id                      = "dopt-0642cc184f70e15d9"
+        enable_dns_hostnames                 = true
+        enable_dns_support                   = true
+        enable_network_address_usage_metrics = false
+        id                                   = "vpc-0a232d594eec69535"
+        instance_tenancy                     = "default"
+        ipv6_association_id                  = null
+        ipv6_cidr_block                      = null
+        ipv6_cidr_block_network_border_group = null
+        ipv6_ipam_pool_id                    = null
+        ipv6_netmask_length                  = 0
+        main_route_table_id                  = "rtb-0284efb717293f7c4"
+        network_firewall_association         = []
+        owner_id                             = "224796772664"
+        region                               = "us-east-2"
+        tags                                 = {
+            "Name" = "sre-lab"
+        }
+        tags_all                             = {
+            "Name" = "sre-lab"
+        }
+    }
+
+Plan: 9 to import, 0 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + public_route_table_id = "rtb-03fe8dd2ee4aa0d68"
+  + subnet_ids            = {
+      + priv-a = "subnet-0013153cb764e498a"
+      + priv-b = "subnet-071a9fd684c3367f5"
+      + pub-a  = "subnet-0ee3f2a4cebdf592f"
+      + pub-b  = "subnet-0debeffc950432537"
+    }
+  + vpc_id                = "vpc-0a232d594eec69535"
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
