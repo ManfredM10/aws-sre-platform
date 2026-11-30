@@ -1,0 +1,31 @@
+[0m[1maws_security_group.alb: Importing... [id=sg-05973b432cf319144][0m
+[0m[1maws_security_group.alb: Import complete [id=sg-05973b432cf319144][0m
+[0m[1maws_security_group.db: Importing... [id=sg-0f9d889a5221ccb6b][0m
+[0m[1maws_security_group.db: Import complete [id=sg-0f9d889a5221ccb6b][0m
+[0m[1maws_security_group.app: Importing... [id=sg-00eea3b2553a94f44][0m
+[0m[1maws_security_group.app: Import complete [id=sg-00eea3b2553a94f44][0m
+[0m[1maws_vpc_security_group_egress_rule.alb_all_out: Importing... [id=sgr-0e26a30a583fe038f][0m
+[0m[1maws_vpc_security_group_egress_rule.alb_all_out: Import complete [id=sgr-0e26a30a583fe038f][0m
+[0m[1maws_vpc_security_group_ingress_rule.alb_http_from_internet: Importing... [id=sgr-00df11a6349bf49a7][0m
+[0m[1maws_vpc_security_group_ingress_rule.alb_http_from_internet: Import complete [id=sgr-00df11a6349bf49a7][0m
+[0m[1maws_vpc_security_group_egress_rule.db_all_out: Importing... [id=sgr-04d8323e85ab5818f][0m
+[0m[1maws_vpc_security_group_egress_rule.db_all_out: Import complete [id=sgr-04d8323e85ab5818f][0m
+[0m[1maws_vpc_security_group_egress_rule.app_all_out: Importing... [id=sgr-043da223a0220442a][0m
+[0m[1maws_vpc_security_group_egress_rule.app_all_out: Import complete [id=sgr-043da223a0220442a][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_5432_from_app: Importing... [id=sgr-0876ff4467e300e5e][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_5432_from_app: Import complete [id=sgr-0876ff4467e300e5e][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_5000_from_alb: Importing... [id=sgr-047ff0b6f18ced5a6][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_5000_from_alb: Import complete [id=sgr-047ff0b6f18ced5a6][0m
+[0m[1m[32m
+Apply complete! Resources: 9 imported, 0 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mpublic_route_table_id = "rtb-03fe8dd2ee4aa0d68"
+subnet_ids = {
+  "priv-a" = "subnet-0013153cb764e498a"
+  "priv-b" = "subnet-071a9fd684c3367f5"
+  "pub-a" = "subnet-0ee3f2a4cebdf592f"
+  "pub-b" = "subnet-0debeffc950432537"
+}
+vpc_id = "vpc-0a232d594eec69535"

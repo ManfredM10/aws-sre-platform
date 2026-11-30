@@ -1,0 +1,23 @@
+aws_vpc.lab: Refreshing state... [id=vpc-0a232d594eec69535]
+aws_internet_gateway.lab: Refreshing state... [id=igw-031d1e85ecdb8b036]
+aws_subnet.this["priv-b"]: Refreshing state... [id=subnet-071a9fd684c3367f5]
+aws_security_group.db: Refreshing state... [id=sg-0f9d889a5221ccb6b]
+aws_subnet.this["pub-b"]: Refreshing state... [id=subnet-0debeffc950432537]
+aws_security_group.app: Refreshing state... [id=sg-00eea3b2553a94f44]
+aws_subnet.this["priv-a"]: Refreshing state... [id=subnet-0013153cb764e498a]
+aws_subnet.this["pub-a"]: Refreshing state... [id=subnet-0ee3f2a4cebdf592f]
+aws_security_group.alb: Refreshing state... [id=sg-05973b432cf319144]
+aws_route_table.public: Refreshing state... [id=rtb-03fe8dd2ee4aa0d68]
+aws_vpc_security_group_egress_rule.db_all_out: Refreshing state... [id=sgr-04d8323e85ab5818f]
+aws_vpc_security_group_egress_rule.app_all_out: Refreshing state... [id=sgr-043da223a0220442a]
+aws_vpc_security_group_ingress_rule.db_5432_from_app: Refreshing state... [id=sgr-0876ff4467e300e5e]
+aws_vpc_security_group_ingress_rule.alb_http_from_internet: Refreshing state... [id=sgr-00df11a6349bf49a7]
+aws_vpc_security_group_ingress_rule.app_5000_from_alb: Refreshing state... [id=sgr-047ff0b6f18ced5a6]
+aws_vpc_security_group_egress_rule.alb_all_out: Refreshing state... [id=sgr-0e26a30a583fe038f]
+aws_route_table_association.public["pub-b"]: Refreshing state... [id=rtbassoc-0cd76c0995eff975c]
+aws_route_table_association.public["pub-a"]: Refreshing state... [id=rtbassoc-072e2476dead0465a]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,0 +1,246 @@
+aws_vpc.lab: Refreshing state... [id=vpc-0a232d594eec69535]
+aws_security_group.alb: Preparing import... [id=sg-05973b432cf319144]
+aws_security_group.app: Preparing import... [id=sg-00eea3b2553a94f44]
+aws_security_group.db: Preparing import... [id=sg-0f9d889a5221ccb6b]
+aws_security_group.db: Refreshing state... [id=sg-0f9d889a5221ccb6b]
+aws_internet_gateway.lab: Refreshing state... [id=igw-031d1e85ecdb8b036]
+aws_security_group.app: Refreshing state... [id=sg-00eea3b2553a94f44]
+aws_security_group.alb: Refreshing state... [id=sg-05973b432cf319144]
+aws_subnet.this["priv-a"]: Refreshing state... [id=subnet-0013153cb764e498a]
+aws_subnet.this["priv-b"]: Refreshing state... [id=subnet-071a9fd684c3367f5]
+aws_subnet.this["pub-b"]: Refreshing state... [id=subnet-0debeffc950432537]
+aws_subnet.this["pub-a"]: Refreshing state... [id=subnet-0ee3f2a4cebdf592f]
+aws_route_table.public: Refreshing state... [id=rtb-03fe8dd2ee4aa0d68]
+aws_vpc_security_group_egress_rule.db_all_out: Preparing import... [id=sgr-04d8323e85ab5818f]
+aws_vpc_security_group_egress_rule.db_all_out: Refreshing state... [id=sgr-04d8323e85ab5818f]
+aws_vpc_security_group_egress_rule.app_all_out: Preparing import... [id=sgr-043da223a0220442a]
+aws_vpc_security_group_ingress_rule.db_5432_from_app: Preparing import... [id=sgr-0876ff4467e300e5e]
+aws_vpc_security_group_ingress_rule.db_5432_from_app: Refreshing state... [id=sgr-0876ff4467e300e5e]
+aws_vpc_security_group_egress_rule.app_all_out: Refreshing state... [id=sgr-043da223a0220442a]
+aws_vpc_security_group_ingress_rule.alb_http_from_internet: Preparing import... [id=sgr-00df11a6349bf49a7]
+aws_vpc_security_group_egress_rule.alb_all_out: Preparing import... [id=sgr-0e26a30a583fe038f]
+aws_vpc_security_group_egress_rule.alb_all_out: Refreshing state... [id=sgr-0e26a30a583fe038f]
+aws_vpc_security_group_ingress_rule.alb_http_from_internet: Refreshing state... [id=sgr-00df11a6349bf49a7]
+aws_vpc_security_group_ingress_rule.app_5000_from_alb: Preparing import... [id=sgr-047ff0b6f18ced5a6]
+aws_vpc_security_group_ingress_rule.app_5000_from_alb: Refreshing state... [id=sgr-047ff0b6f18ced5a6]
+aws_route_table_association.public["pub-b"]: Refreshing state... [id=rtbassoc-0cd76c0995eff975c]
+aws_route_table_association.public["pub-a"]: Refreshing state... [id=rtbassoc-072e2476dead0465a]
+
+Terraform will perform the following actions:
+
+  # aws_security_group.alb will be imported
+    resource "aws_security_group" "alb" {
+        arn         = "arn:aws:ec2:us-east-2:224796772664:security-group/sg-05973b432cf319144"
+        description = "recepcionista: web desde internet"
+        egress      = [
+            {
+                cidr_blocks      = [
+                    "0.0.0.0/0",
+                ]
+                description      = null
+                from_port        = 0
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "-1"
+                security_groups  = []
+                self             = false
+                to_port          = 0
+            },
+        ]
+        id          = "sg-05973b432cf319144"
+        ingress     = [
+            {
+                cidr_blocks      = [
+                    "0.0.0.0/0",
+                ]
+                description      = null
+                from_port        = 80
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "tcp"
+                security_groups  = []
+                self             = false
+                to_port          = 80
+            },
+        ]
+        name        = "sre-alb"
+        name_prefix = null
+        owner_id    = "224796772664"
+        region      = "us-east-2"
+        tags        = {}
+        tags_all    = {}
+        vpc_id      = "vpc-0a232d594eec69535"
+    }
+
+  # aws_security_group.app will be imported
+    resource "aws_security_group" "app" {
+        arn         = "arn:aws:ec2:us-east-2:224796772664:security-group/sg-00eea3b2553a94f44"
+        description = "comedor: 5000 solo desde el recepcionista"
+        egress      = [
+            {
+                cidr_blocks      = [
+                    "0.0.0.0/0",
+                ]
+                description      = null
+                from_port        = 0
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "-1"
+                security_groups  = []
+                self             = false
+                to_port          = 0
+            },
+        ]
+        id          = "sg-00eea3b2553a94f44"
+        ingress     = [
+            {
+                cidr_blocks      = []
+                description      = null
+                from_port        = 5000
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "tcp"
+                security_groups  = [
+                    "sg-05973b432cf319144",
+                ]
+                self             = false
+                to_port          = 5000
+            },
+        ]
+        name        = "sre-app"
+        name_prefix = null
+        owner_id    = "224796772664"
+        region      = "us-east-2"
+        tags        = {}
+        tags_all    = {}
+        vpc_id      = "vpc-0a232d594eec69535"
+    }
+
+  # aws_security_group.db will be imported
+    resource "aws_security_group" "db" {
+        arn         = "arn:aws:ec2:us-east-2:224796772664:security-group/sg-0f9d889a5221ccb6b"
+        description = "bodega: 5432 solo desde el comedor"
+        egress      = [
+            {
+                cidr_blocks      = [
+                    "0.0.0.0/0",
+                ]
+                description      = null
+                from_port        = 0
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "-1"
+                security_groups  = []
+                self             = false
+                to_port          = 0
+            },
+        ]
+        id          = "sg-0f9d889a5221ccb6b"
+        ingress     = [
+            {
+                cidr_blocks      = []
+                description      = null
+                from_port        = 5432
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "tcp"
+                security_groups  = [
+                    "sg-00eea3b2553a94f44",
+                ]
+                self             = false
+                to_port          = 5432
+            },
+        ]
+        name        = "sre-db"
+        name_prefix = null
+        owner_id    = "224796772664"
+        region      = "us-east-2"
+        tags        = {}
+        tags_all    = {}
+        vpc_id      = "vpc-0a232d594eec69535"
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_all_out will be imported
+    resource "aws_vpc_security_group_egress_rule" "alb_all_out" {
+        arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-0e26a30a583fe038f"
+        cidr_ipv4              = "0.0.0.0/0"
+        id                     = "sgr-0e26a30a583fe038f"
+        ip_protocol            = "-1"
+        region                 = "us-east-2"
+        security_group_id      = "sg-05973b432cf319144"
+        security_group_rule_id = "sgr-0e26a30a583fe038f"
+        tags_all               = {}
+    }
+
+  # aws_vpc_security_group_egress_rule.app_all_out will be imported
+    resource "aws_vpc_security_group_egress_rule" "app_all_out" {
+        arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-043da223a0220442a"
+        cidr_ipv4              = "0.0.0.0/0"
+        id                     = "sgr-043da223a0220442a"
+        ip_protocol            = "-1"
+        region                 = "us-east-2"
+        security_group_id      = "sg-00eea3b2553a94f44"
+        security_group_rule_id = "sgr-043da223a0220442a"
+        tags_all               = {}
+    }
+
+  # aws_vpc_security_group_egress_rule.db_all_out will be imported
+    resource "aws_vpc_security_group_egress_rule" "db_all_out" {
+        arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-04d8323e85ab5818f"
+        cidr_ipv4              = "0.0.0.0/0"
+        id                     = "sgr-04d8323e85ab5818f"
+        ip_protocol            = "-1"
+        region                 = "us-east-2"
+        security_group_id      = "sg-0f9d889a5221ccb6b"
+        security_group_rule_id = "sgr-04d8323e85ab5818f"
+        tags_all               = {}
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http_from_internet will be imported
+    resource "aws_vpc_security_group_ingress_rule" "alb_http_from_internet" {
+        arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-00df11a6349bf49a7"
+        cidr_ipv4              = "0.0.0.0/0"
+        from_port              = 80
+        id                     = "sgr-00df11a6349bf49a7"
+        ip_protocol            = "tcp"
+        region                 = "us-east-2"
+        security_group_id      = "sg-05973b432cf319144"
+        security_group_rule_id = "sgr-00df11a6349bf49a7"
+        tags_all               = {}
+        to_port                = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.app_5000_from_alb will be imported
+    resource "aws_vpc_security_group_ingress_rule" "app_5000_from_alb" {
+        arn                          = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-047ff0b6f18ced5a6"
+        from_port                    = 5000
+        id                           = "sgr-047ff0b6f18ced5a6"
+        ip_protocol                  = "tcp"
+        referenced_security_group_id = "sg-05973b432cf319144"
+        region                       = "us-east-2"
+        security_group_id            = "sg-00eea3b2553a94f44"
+        security_group_rule_id       = "sgr-047ff0b6f18ced5a6"
+        tags_all                     = {}
+        to_port                      = 5000
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_5432_from_app will be imported
+    resource "aws_vpc_security_group_ingress_rule" "db_5432_from_app" {
+        arn                          = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-0876ff4467e300e5e"
+        from_port                    = 5432
+        id                           = "sgr-0876ff4467e300e5e"
+        ip_protocol                  = "tcp"
+        referenced_security_group_id = "sg-00eea3b2553a94f44"
+        region                       = "us-east-2"
+        security_group_id            = "sg-0f9d889a5221ccb6b"
+        security_group_rule_id       = "sgr-0876ff4467e300e5e"
+        tags_all                     = {}
+        to_port                      = 5432
+    }
+
+Plan: 9 to import, 0 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
