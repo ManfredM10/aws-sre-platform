@@ -1,0 +1,10 @@
+all:
+  hosts:
+    lab2-hardening:
+      ansible_host: i-023014d642da12762                 # la casa se llama por su ID de instancia
+  vars:
+    ansible_connection: amazon.aws.aws_ssm      # entrar por SSM, no por SSH
+    ansible_aws_ssm_region: us-east-2
+    ansible_aws_ssm_bucket_name: ansible-ssm-224796772664-use2 # el buzón para los archivos de los módulos
+    ansible_aws_ssm_s3_addressing_style: virtual
+    ansible_python_interpreter: /usr/bin/python3
