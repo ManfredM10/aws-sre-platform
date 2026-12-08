@@ -1,0 +1,68 @@
+
+PLAY [Hardening del servidor (CAMBIO)] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab2-hardening]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab2-hardening]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab2-hardening]
+
+TASK [hardening : Banner legal antes del login] ********************************
+--- before: /etc/issue.net
++++ after: /etc/issue.net
+@@ -1 +1,4 @@
+-Ubuntu 24.04.5 LTS
++*****************************************************************
++Sistema privado. Acceso solo para usuarios autorizados.
++Toda actividad es registrada y puede ser auditada.
++*****************************************************************
+
+changed: [lab2-hardening]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+--- before
++++ after: /home/manfred/.ansible/tmp/ansible-local-1365610nyo7j2w5/tmp4aqy144j/01-hardening.conf.j2
+@@ -0,0 +1,10 @@
++# Ansible managed - no editar a mano: lo administra el rol hardening
++PermitRootLogin no
++PasswordAuthentication no
++KbdInteractiveAuthentication no
++MaxAuthTries 3
++LoginGraceTime 30
++X11Forwarding no
++ClientAliveInterval 300
++ClientAliveCountMax 2
++Banner /etc/issue.net
+
+changed: [lab2-hardening]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab2-hardening]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+changed: [lab2-hardening] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab2-hardening]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab2-hardening]
+
+TASK [hardening : Firewall - activar] ******************************************
+changed: [lab2-hardening]
+
+RUNNING HANDLER [hardening : restart ssh] **************************************
+changed: [lab2-hardening]
+
+PLAY RECAP *********************************************************************
+lab2-hardening             : ok=11   changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

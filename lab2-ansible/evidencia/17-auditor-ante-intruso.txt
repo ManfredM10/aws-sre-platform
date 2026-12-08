@@ -1,0 +1,39 @@
+
+PLAY [Auditoría de la línea base SSH (SOLO LECTURA)] ***************************
+
+TASK [Asegurar la carpeta de trabajo de sshd (requisito de sshd -T)] ***********
+ok: [lab2-hardening]
+
+TASK [Leer la configuración EFECTIVA de sshd] **********************************
+ok: [lab2-hardening]
+
+TASK [Valores auditados] *******************************************************
+ok: [lab2-hardening] => {
+    "msg": [
+        "maxauthtries 3",
+        "permitrootlogin yes",
+        "passwordauthentication no",
+        "x11forwarding no",
+        "banner /etc/issue.net"
+    ]
+}
+
+TASK [¿Cumple la línea base?] **************************************************
+[ERROR]: Task failed: Action failed: NO CUMPLE la línea base de hardening
+Origin: /home/manfred/proyectos/aws-sre-platform/lab2-ansible/ansible/verify.yml:23:7
+
+21         msg: "{{ sshd.stdout_lines | select('match', '^(permitrootlogin|passwordauthentication|maxauthtries|x11for...
+22
+23     - name: ¿Cumple la línea base?
+         ^ column 7
+
+fatal: [lab2-hardening]: FAILED! => {
+    "assertion": "'permitrootlogin no' in sshd.stdout_lines",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "NO CUMPLE la línea base de hardening"
+}
+
+PLAY RECAP *********************************************************************
+lab2-hardening             : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

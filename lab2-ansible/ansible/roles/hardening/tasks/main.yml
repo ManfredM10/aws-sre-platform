@@ -1,0 +1,96 @@
+---
+- name: Instalar paquetes de seguridad
+  ansible.builtin.apt:
+    name:
+      - unattended-upgrades
+      - ufw
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)
+  ansible.builtin.copy:
+    dest: /etc/tmpfiles.d/sshd-run.conf
+    content: "d /run/sshd 0755 root root -\n"
+    mode: "0644"
+
+- name: Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)
+  ansible.builtin.file:
+    path: /run/sshd
+    state: directory
+    mode: "0755"
+
+- name: Banner legal antes del login
+  ansible.builtin.copy:
+    dest: "{{ hardening_root }}etc/issue.net"
+    content: "{{ hardening_banner }}"
+    mode: "0644"
+
+- name: Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)
+  ansible.builtin.template:
+    src: 01-hardening.conf.j2
+    dest: "{{ hardening_root }}etc/ssh/sshd_config.d/01-hardening.conf"
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s # puerta de seguridad: si no es válida, no se instala
+  notify: restart ssh
+
+- name: Buscar drop-ins de SSH existentes
+  ansible.builtin.find:
+    paths: "{{ hardening_root }}etc/ssh/sshd_config.d"
+    patterns: "*.conf"
+  register: sshd_dropins
+
+- name: Eliminar drop-ins de SSH no autorizados (lista blanca)
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ sshd_dropins.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  when: (item.path | basename) not in hardening_sshd_dropins_allowed
+  notify: restart ssh
+
+- name: Actualizaciones de seguridad automáticas
+  ansible.builtin.copy:
+    dest: "{{ hardening_root }}etc/apt/apt.conf.d/20auto-upgrades"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+- name: Parámetros de red del kernel (sysctl)
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/60-hardening.conf
+    reload: true
+  loop: "{{ hardening_sysctl | dict2items }}"
+
+# ufw aplica su propio sysctl.conf al activarse y pone log_martians=0, peleando con la tarea anterior
+# (flapping). Una sola fuente de verdad: alineamos el archivo de ufw con la línea base.
+- name: Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)
+  ansible.builtin.lineinfile:
+    path: /etc/ufw/sysctl.conf
+    regexp: "^#?net/ipv4/conf/{{ item }}/log_martians="
+    line: "net/ipv4/conf/{{ item }}/log_martians=1"
+  loop:
+    - all
+    - default
+  when: hardening_enable_ufw
+
+- name: Firewall - denegar todo lo entrante
+  community.general.ufw:
+    default: deny
+    direction: incoming
+  when: hardening_enable_ufw
+
+- name: Firewall - permitir lo saliente (SSM y apt lo necesitan)
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+  when: hardening_enable_ufw
+
+- name: Firewall - activar
+  community.general.ufw:
+    state: enabled
+  when: hardening_enable_ufw

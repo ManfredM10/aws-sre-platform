@@ -1,0 +1,3 @@
+lab2-hardening | CHANGED | rc=0 >>
+01-hardening.conf
+60-cloudimg-settings.conf

@@ -1,0 +1,31 @@
+---
+- name: Auditoría de la línea base SSH (SOLO LECTURA)
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Asegurar la carpeta de trabajo de sshd (requisito de sshd -T)
+      ansible.builtin.file:
+        path: /run/sshd
+        state: directory
+        mode: "0755"
+
+    - name: Leer la configuración EFECTIVA de sshd
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: sshd
+      changed_when: false # solo lee: nunca cuenta como cambio
+      check_mode: false   # leer es seguro incluso en --check
+
+    - name: Valores auditados
+      ansible.builtin.debug:
+        msg: "{{ sshd.stdout_lines | select('match', '^(permitrootlogin|passwordauthentication|maxauthtries|x11forwarding|banner) ') | list }}"
+
+    - name: ¿Cumple la línea base?
+      ansible.builtin.assert:
+        that:
+          - "'permitrootlogin no' in sshd.stdout_lines"
+          - "'passwordauthentication no' in sshd.stdout_lines"
+          - "'maxauthtries 3' in sshd.stdout_lines"
+          - "'x11forwarding no' in sshd.stdout_lines"
+        fail_msg: "NO CUMPLE la línea base de hardening"
+        success_msg: "CUMPLE la línea base de hardening"

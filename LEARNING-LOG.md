@@ -33,3 +33,12 @@
 - Teardown: `ResourceInUse` deleting the target group right after the ALB = eventual consistency.
   Checked LoadBalancerArns was empty and retried. Verified nothing left running.
 - Finding to fix in Lab 1: /metrics is reachable through the ALB.
+
+## Lab 2 — Ansible hardening over SSM (8 Dec 2026)
+- **Built:** Terraform EC2 with no inbound rules + IAM role for SSM; Ansible over `amazon.aws.aws_ssm` applying a
+  hardening role, with a separate read-only audit playbook (`sshd -T` + assert).
+- **Broke / fixed:** idempotency failed twice — ufw's sysctl.conf flapping `log_martians`, and `/run/sshd` wiped at boot
+  (tmpfs). Fixed both at the root cause and proved it with reboots.
+- **Finding:** an unmanaged `00-intruso.conf` re-enabled root login; config management said `changed=0`, the
+  effective-config audit failed. Added an allowlist so the role removes unauthorized drop-ins.
+- **Understood:** change = declared state; compliance = effective state. You need both.

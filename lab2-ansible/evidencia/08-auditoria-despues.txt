@@ -1,0 +1,29 @@
+
+PLAY [Auditoría de la línea base SSH (SOLO LECTURA)] ***************************
+
+TASK [Asegurar la carpeta de trabajo de sshd (requisito de sshd -T)] ***********
+ok: [lab2-hardening]
+
+TASK [Leer la configuración EFECTIVA de sshd] **********************************
+ok: [lab2-hardening]
+
+TASK [Valores auditados] *******************************************************
+ok: [lab2-hardening] => {
+    "msg": [
+        "maxauthtries 3",
+        "permitrootlogin no",
+        "passwordauthentication no",
+        "x11forwarding no",
+        "banner /etc/issue.net"
+    ]
+}
+
+TASK [¿Cumple la línea base?] **************************************************
+ok: [lab2-hardening] => {
+    "changed": false,
+    "msg": "CUMPLE la línea base de hardening"
+}
+
+PLAY RECAP *********************************************************************
+lab2-hardening             : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

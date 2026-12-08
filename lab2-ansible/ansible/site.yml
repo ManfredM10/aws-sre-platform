@@ -1,0 +1,6 @@
+---
+- name: Hardening del servidor (CAMBIO)
+  hosts: all
+  become: true
+  roles:
+    - hardening

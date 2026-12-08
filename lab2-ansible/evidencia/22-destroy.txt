@@ -1,0 +1,384 @@
+data.aws_ssm_parameter.ubuntu: Reading...
+data.aws_vpc.lab: Reading...
+data.aws_caller_identity.me: Reading...
+aws_iam_role.node: Refreshing state... [id=lab2-ansible-node]
+data.aws_caller_identity.me: Read complete after 0s [id=224796772664]
+aws_s3_bucket.ansible: Refreshing state... [id=ansible-ssm-224796772664-use2]
+data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=lab2-ansible-node/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.node: Refreshing state... [id=lab2-ansible-node]
+data.aws_vpc.lab: Read complete after 1s [id=vpc-0a232d594eec69535]
+data.aws_subnet.pub_a: Reading...
+aws_security_group.node: Refreshing state... [id=sg-04d685bc5915a956a]
+data.aws_subnet.pub_a: Read complete after 0s [id=subnet-0ee3f2a4cebdf592f]
+aws_vpc_security_group_egress_rule.node_all_out: Refreshing state... [id=sgr-01af2f64f59883126]
+aws_instance.node: Refreshing state... [id=i-023014d642da12762]
+aws_iam_role_policy.bucket: Refreshing state... [id=lab2-ansible-node:ansible-transfer-bucket]
+aws_s3_bucket_public_access_block.ansible: Refreshing state... [id=ansible-ssm-224796772664-use2]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_iam_instance_profile.node will be destroyed
+  - resource "aws_iam_instance_profile" "node" {
+      - arn         = "arn:aws:iam::224796772664:instance-profile/lab2-ansible-node" -> null
+      - create_date = "2026-12-08T19:39:54Z" -> null
+      - id          = "lab2-ansible-node" -> null
+      - name        = "lab2-ansible-node" -> null
+      - path        = "/" -> null
+      - role        = "lab2-ansible-node" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+      - unique_id   = "AIPATIVXORE4PEZENOZKE" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::224796772664:role/lab2-ansible-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T19:39:54Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "lab2-ansible-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "lab2-ansible-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+      - unique_id             = "AROATIVXORE4M2OJMGLBW" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "ansible-transfer-bucket" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::ansible-ssm-224796772664-use2/*"
+                        },
+                      - {
+                          - Action   = "s3:ListBucket"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::ansible-ssm-224796772664-use2"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.bucket will be destroyed
+  - resource "aws_iam_role_policy" "bucket" {
+      - id          = "lab2-ansible-node:ansible-transfer-bucket" -> null
+      - name        = "ansible-transfer-bucket" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::ansible-ssm-224796772664-use2/*"
+                    },
+                  - {
+                      - Action   = "s3:ListBucket"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::ansible-ssm-224796772664-use2"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "lab2-ansible-node" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ssm" {
+      - id         = "lab2-ansible-node/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "lab2-ansible-node" -> null
+    }
+
+  # aws_instance.node will be destroyed
+  - resource "aws_instance" "node" {
+      - ami                                  = "ami-05ae021d2a6f8d5a2" -> null
+      - arn                                  = "arn:aws:ec2:us-east-2:224796772664:instance/i-023014d642da12762" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-2a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "lab2-ansible-node" -> null
+      - id                                   = "i-023014d642da12762" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-024d56d28b9f67b67" -> null
+      - private_dns                          = "ip-10-0-1-146.us-east-2.compute.internal" -> null
+      - private_ip                           = "10.0.1.146" -> null
+      - public_dns                           = "ec2-3-148-144-132.us-east-2.compute.amazonaws.com" -> null
+      - public_ip                            = "3.148.144.132" -> null
+      - region                               = "us-east-2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0ee3f2a4cebdf592f" -> null
+      - tags                                 = {
+          - "Name" = "lab2-hardening"
+        } -> null
+      - tags_all                             = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "lab2-hardening"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-04d685bc5915a956a",
+        ] -> null
+        # (8 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-024d56d28b9f67b67" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-2:224796772664:key/d3e25ed7-267c-46c5-9c20-a5517d65a188" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Lab"       = "lab2-ansible"
+              - "ManagedBy" = "terraform"
+              - "Project"   = "aws-sre-platform"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0ad59ec828be9b9e2" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_s3_bucket.ansible will be destroyed
+  - resource "aws_s3_bucket" "ansible" {
+      - arn                         = "arn:aws:s3:::ansible-ssm-224796772664-use2" -> null
+      - bucket                      = "ansible-ssm-224796772664-use2" -> null
+      - bucket_domain_name          = "ansible-ssm-224796772664-use2.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "us-east-2" -> null
+      - bucket_regional_domain_name = "ansible-ssm-224796772664-use2.s3.us-east-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z2O1EMRO9K5GLX" -> null
+      - id                          = "ansible-ssm-224796772664-use2" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "c7139afc22c39c5bd6052cd9d90b092f8228025b59842e048dac815769496a46" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.ansible will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "ansible" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "ansible-ssm-224796772664-use2" -> null
+      - id                      = "ansible-ssm-224796772664-use2" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_security_group.node will be destroyed
+  - resource "aws_security_group" "node" {
+      - arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group/sg-04d685bc5915a956a" -> null
+      - description            = "lab2: sin entrada, solo salida para SSM y apt" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-04d685bc5915a956a" -> null
+      - ingress                = [] -> null
+      - name                   = "lab2-hardening-node" -> null
+      - owner_id               = "224796772664" -> null
+      - region                 = "us-east-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+      - vpc_id                 = "vpc-0a232d594eec69535" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_vpc_security_group_egress_rule.node_all_out will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "node_all_out" {
+      - arn                    = "arn:aws:ec2:us-east-2:224796772664:security-group-rule/sgr-01af2f64f59883126" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - id                     = "sgr-01af2f64f59883126" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-04d685bc5915a956a" -> null
+      - security_group_rule_id = "sgr-01af2f64f59883126" -> null
+      - tags_all               = {
+          - "Lab"       = "lab2-ansible"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "aws-sre-platform"
+        } -> null
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  - ami_id      = "ami-05ae021d2a6f8d5a2" -> null
+  - bucket_name = "ansible-ssm-224796772664-use2" -> null
+  - instance_id = "i-023014d642da12762" -> null
+aws_s3_bucket_public_access_block.ansible: Destroying... [id=ansible-ssm-224796772664-use2]
+aws_iam_role_policy_attachment.ssm: Destroying... [id=lab2-ansible-node/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_role_policy.bucket: Destroying... [id=lab2-ansible-node:ansible-transfer-bucket]
+aws_vpc_security_group_egress_rule.node_all_out: Destroying... [id=sgr-01af2f64f59883126]
+aws_instance.node: Destroying... [id=i-023014d642da12762]
+aws_iam_role_policy.bucket: Destruction complete after 0s
+aws_iam_role_policy_attachment.ssm: Destruction complete after 0s
+aws_s3_bucket_public_access_block.ansible: Destruction complete after 1s
+aws_s3_bucket.ansible: Destroying... [id=ansible-ssm-224796772664-use2]
+aws_vpc_security_group_egress_rule.node_all_out: Destruction complete after 1s
+aws_s3_bucket.ansible: Destruction complete after 0s
+aws_instance.node: Still destroying... [id=i-023014d642da12762, 00m10s elapsed]
+aws_instance.node: Still destroying... [id=i-023014d642da12762, 00m20s elapsed]
+aws_instance.node: Destruction complete after 20s
+aws_iam_instance_profile.node: Destroying... [id=lab2-ansible-node]
+aws_security_group.node: Destroying... [id=sg-04d685bc5915a956a]
+aws_iam_instance_profile.node: Destruction complete after 1s
+aws_iam_role.node: Destroying... [id=lab2-ansible-node]
+aws_security_group.node: Destruction complete after 1s
+aws_iam_role.node: Destruction complete after 0s
+
+Destroy complete! Resources: 9 destroyed.

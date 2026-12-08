@@ -1,0 +1,29 @@
+---
+# Raíz del sistema (en la práctica del A6 era /tmp/hardening-lab; en un servidor real es "/")
+hardening_root: "/"
+
+# Mensaje legal que SSH muestra antes del login
+hardening_banner: |
+  *****************************************************************
+  Sistema privado. Acceso solo para usuarios autorizados.
+  Toda actividad es registrada y puede ser auditada.
+  *****************************************************************
+
+# Firewall interno: denegar todo lo entrante (seguro porque administramos por SSM)
+hardening_enable_ufw: true
+
+# Parámetros de red del kernel (protección contra redirecciones y spoofing)
+hardening_sysctl:
+  net.ipv4.conf.all.accept_redirects: 0
+  net.ipv4.conf.default.accept_redirects: 0
+  net.ipv4.conf.all.send_redirects: 0
+  net.ipv4.conf.all.accept_source_route: 0
+  net.ipv4.conf.all.log_martians: 1
+  net.ipv4.icmp_echo_ignore_broadcasts: 1
+  net.ipv4.tcp_syncookies: 1
+
+# Lista blanca: los ÚNICOS drop-ins de SSH permitidos. Cualquier otro .conf se elimina.
+# 60-cloudimg-settings.conf lo trae Ubuntu para AWS (PasswordAuthentication no).
+hardening_sshd_dropins_allowed:
+  - 01-hardening.conf
+  - 60-cloudimg-settings.conf

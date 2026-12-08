@@ -1,0 +1,70 @@
+
+PLAY [Hardening del servidor (CAMBIO)] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab2-hardening]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab2-hardening]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab2-hardening]
+
+TASK [hardening : Banner legal antes del login] ********************************
+ok: [lab2-hardening]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+ok: [lab2-hardening]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab2-hardening]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+ok: [lab2-hardening] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+--- before: /etc/ufw/sysctl.conf (content)
++++ after: /etc/ufw/sysctl.conf (content)
+@@ -26,7 +26,7 @@
+ 
+ # Don't log Martian Packets (impossible addresses)
+ # packets
+-net/ipv4/conf/all/log_martians=0
++net/ipv4/conf/all/log_martians=1
+ net/ipv4/conf/default/log_martians=0
+ 
+ #net/ipv4/tcp_fin_timeout=30
+
+changed: [lab2-hardening] => (item=all)
+--- before: /etc/ufw/sysctl.conf (content)
++++ after: /etc/ufw/sysctl.conf (content)
+@@ -27,7 +27,7 @@
+ # Don't log Martian Packets (impossible addresses)
+ # packets
+ net/ipv4/conf/all/log_martians=1
+-net/ipv4/conf/default/log_martians=0
++net/ipv4/conf/default/log_martians=1
+ 
+ #net/ipv4/tcp_fin_timeout=30
+ #net/ipv4/tcp_keepalive_intvl=1800
+
+changed: [lab2-hardening] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab2-hardening]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab2-hardening]
+
+TASK [hardening : Firewall - activar] ******************************************
+ok: [lab2-hardening]
+
+PLAY RECAP *********************************************************************
+lab2-hardening             : ok=11   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
