@@ -1,0 +1,2 @@
+Warning: Permanently added '3.131.211.246' (ED25519) to the list of known hosts.
+ubuntu@3.131.211.246: Permission denied (publickey).
