@@ -1,0 +1,6 @@
+# Gestionado por Ansible (rol splunk_uf). No editar a mano.
+[monitor:///var/log/auth.log]
+index = {{ splunk_uf_index }}
+sourcetype = linux_secure
+host = {{ splunk_uf_host }}
+disabled = false

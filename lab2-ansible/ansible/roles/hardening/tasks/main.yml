@@ -94,3 +94,11 @@
   community.general.ufw:
     state: enabled
   when: hardening_enable_ufw
+
+- name: Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)
+  community.general.ufw:
+    rule: allow
+    port: "{{ item | string }}"
+    proto: tcp
+  loop: "{{ hardening_ufw_allow_tcp }}"
+  when: hardening_enable_ufw

@@ -1,0 +1,11 @@
+---
+- name: Sensor honeypot - hardening + Universal Forwarder (CAMBIO)
+  hosts: all
+  become: true
+  vars:
+    hardening_ufw_allow_tcp: [22] # el imán: SSH abierto, sin llaves
+    splunk_uf_url: "https://download.splunk.com/products/universalforwarder/releases/10.6.2.5/linux/splunkforwarder-10.6.2.5-b07ce3b48d58-linux-amd64.deb"
+    splunk_uf_sha512: "da5ca731a3a3443a95e5ccfdbbcebba35e00c2e2633877178b00f80467506b81f525d425c79192160fbea3658fad0e70043aede66f70ef9aa4fe8ea557489310"
+  roles:
+    - hardening
+    - splunk_uf

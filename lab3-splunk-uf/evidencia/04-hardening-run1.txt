@@ -1,0 +1,63 @@
+
+PLAY [Sensor honeypot - hardening + Universal Forwarder (CAMBIO)] **************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab3-sensor]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab3-sensor]
+
+TASK [hardening : Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)] ***
+changed: [lab3-sensor]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Banner legal antes del login] ********************************
+changed: [lab3-sensor]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+changed: [lab3-sensor]
+
+TASK [hardening : Buscar drop-ins de SSH existentes] ***************************
+ok: [lab3-sensor]
+
+TASK [hardening : Eliminar drop-ins de SSH no autorizados (lista blanca)] ******
+skipping: [lab3-sensor] => (item=01-hardening.conf) 
+skipping: [lab3-sensor] => (item=60-cloudimg-settings.conf) 
+skipping: [lab3-sensor]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab3-sensor]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+changed: [lab3-sensor] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+changed: [lab3-sensor] => (item=all)
+changed: [lab3-sensor] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - activar] ******************************************
+changed: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)] ***
+changed: [lab3-sensor] => (item=22)
+
+RUNNING HANDLER [hardening : restart ssh] **************************************
+changed: [lab3-sensor]
+
+PLAY RECAP *********************************************************************
+lab3-sensor                : ok=15   changed=8    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

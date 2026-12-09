@@ -1,0 +1,9 @@
+---
+splunk_uf_url: ""            # obligatorio: enlace oficial del .deb
+splunk_uf_sha512: ""         # obligatorio: huella publicada por Splunk
+splunk_uf_home: /opt/splunkforwarder
+splunk_uf_user: splunkfwd    # usuario que crea el paquete (no es root)
+splunk_uf_indexer: "34.61.239.20:9997"
+splunk_uf_index: aws_linux
+splunk_uf_host: "{{ inventory_hostname }}"
+splunk_uf_app: lab3_sensor   # la config va como "app", buena práctica de Splunk

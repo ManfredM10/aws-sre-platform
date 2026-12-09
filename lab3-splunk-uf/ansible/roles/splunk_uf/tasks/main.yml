@@ -1,0 +1,85 @@
+---
+- name: Verificar que me dieron URL y huella
+  ansible.builtin.assert:
+    that:
+      - splunk_uf_url | length > 0
+      - splunk_uf_sha512 | length == 128
+    fail_msg: "Falta splunk_uf_url o splunk_uf_sha512 (128 caracteres)"
+
+- name: ¿Ya está instalado el forwarder?
+  ansible.builtin.stat:
+    path: "{{ splunk_uf_home }}/bin/splunk"
+  register: uf_bin
+
+- name: Descargar el instalador y VERIFICAR su huella SHA-512
+  ansible.builtin.get_url:
+    url: "{{ splunk_uf_url }}"
+    dest: /tmp/splunkforwarder.deb
+    checksum: "sha512:{{ splunk_uf_sha512 }}"
+    mode: "0644"
+  when: not uf_bin.stat.exists
+
+- name: Instalar el paquete
+  ansible.builtin.apt:
+    deb: /tmp/splunkforwarder.deb
+  when: not uf_bin.stat.exists
+
+- name: Permitir que el forwarder lea auth.log (grupo adm, sin ser root)
+  ansible.builtin.user:
+    name: "{{ splunk_uf_user }}"
+    groups: adm
+    append: true
+  notify: restart forwarder
+
+- name: ¿Ya tiene usuarios (primer arranque hecho)?
+  ansible.builtin.stat:
+    path: "{{ splunk_uf_home }}/etc/passwd"
+  register: uf_passwd
+
+- name: Semilla de admin aleatoria (24 caracteres, nunca se guarda)
+  ansible.builtin.copy:
+    dest: "{{ splunk_uf_home }}/etc/system/local/user-seed.conf"
+    content: |
+      [user_info]
+      USERNAME = admin
+      PASSWORD = {{ lookup('ansible.builtin.password', '/dev/null', length=24, chars=['ascii_letters', 'digits']) }}
+    owner: "{{ splunk_uf_user }}"
+    group: "{{ splunk_uf_user }}"
+    mode: "0600"
+  no_log: true
+  when: not uf_passwd.stat.exists
+
+- name: Carpeta de la app de configuración
+  ansible.builtin.file:
+    path: "{{ splunk_uf_home }}/etc/apps/{{ splunk_uf_app }}/local"
+    state: directory
+    owner: "{{ splunk_uf_user }}"
+    group: "{{ splunk_uf_user }}"
+    mode: "0755"
+
+- name: Configuración del cartero (inputs, outputs, web)
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ splunk_uf_home }}/etc/apps/{{ splunk_uf_app }}/local/{{ item }}"
+    owner: "{{ splunk_uf_user }}"
+    group: "{{ splunk_uf_user }}"
+    mode: "0644"
+  loop:
+    - inputs.conf
+    - outputs.conf
+    - web.conf
+  notify: restart forwarder
+
+- name: Registrar el forwarder como servicio de systemd
+  ansible.builtin.command:
+    cmd: >-
+      {{ splunk_uf_home }}/bin/splunk enable boot-start -systemd-managed 1
+      -user {{ splunk_uf_user }} --accept-license --answer-yes --no-prompt
+    creates: /etc/systemd/system/SplunkForwarder.service
+
+- name: Forwarder encendido y arrancando con la máquina
+  ansible.builtin.systemd_service:
+    name: SplunkForwarder
+    state: started
+    enabled: true
+    daemon_reload: true

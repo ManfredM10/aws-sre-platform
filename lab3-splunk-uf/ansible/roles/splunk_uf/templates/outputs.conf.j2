@@ -1,0 +1,7 @@
+# Gestionado por Ansible (rol splunk_uf). No editar a mano.
+[tcpout]
+defaultGroup = gcp_indexer
+
+[tcpout:gcp_indexer]
+server = {{ splunk_uf_indexer }}
+useACK = true

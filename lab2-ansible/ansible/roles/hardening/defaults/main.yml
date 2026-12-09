@@ -27,3 +27,7 @@ hardening_sysctl:
 hardening_sshd_dropins_allowed:
   - 01-hardening.conf
   - 60-cloudimg-settings.conf
+
+# Puertos TCP que ufw deja entrar. Vacío = nada entra (Lab 2).
+# El sensor del Lab 3 pide [22] para registrar ataques reales (honeypot sin llaves).
+hardening_ufw_allow_tcp: []

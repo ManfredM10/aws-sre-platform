@@ -1,0 +1,10 @@
+all:
+  hosts:
+    lab3-sensor:
+      ansible_host: i-0dfb12d91ec2d3343   # se entra por ID de instancia (SSM)
+  vars:
+    ansible_connection: amazon.aws.aws_ssm
+    ansible_aws_ssm_region: us-east-2
+    ansible_aws_ssm_bucket_name: ansible-ssm-224796772664-use2
+    ansible_aws_ssm_s3_addressing_style: virtual
+    ansible_python_interpreter: /usr/bin/python3
