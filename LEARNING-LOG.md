@@ -42,3 +42,13 @@
 - **Finding:** an unmanaged `00-intruso.conf` re-enabled root login; config management said `changed=0`, the
   effective-config audit failed. Added an allowlist so the role removes unauthorized drop-ins.
 - **Understood:** change = declared state; compliance = effective state. You need both.
+
+## Lab 3 — AWS → GCP log forwarding with TLS (9–12 Dec 2026)
+- **Built:** SSH honeypot in AWS (port 22 open, no keys, managed over SSM) + Universal Forwarder installed by an
+  Ansible role (SHA-512 checked, random admin seed, least-privilege file access). auth.log goes to Splunk in GCP.
+- **Broke / fixed:** the indexer disk was below Splunk's 5 GB minimum, so it stopped listening and the search head
+  stopped searching. Followed the logs from both ends, grew both disks to 40 GB live, ingestion resumed with no loss.
+- **Security:** own CA on my laptop, TLS-only receiver on 9998 with server cert verification and CN check, old 9997
+  path for the sensor removed. tcpdump before/after: 55 readable words in 30 s → 0.
+- **Understood:** "configured" and "listening" are different things; check the resource before the config. And a
+  pipeline isn't secure because the config says SSL — capture the traffic and look.

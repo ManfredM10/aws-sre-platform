@@ -1,0 +1,5 @@
+lab3-sensor | CHANGED | rc=0 >>
+-rw-r--r-- 1 tcpdump tcpdump 11131 Dec 11 21:00 /tmp/p9997.pcap
+     43 INFO
+      2 lab3-sensor
+     10 metrics

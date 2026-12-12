@@ -1,0 +1,156 @@
+
+PLAY [Sensor honeypot - hardening + Universal Forwarder (CAMBIO)] **************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab3-sensor]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab3-sensor]
+
+TASK [hardening : Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Banner legal antes del login] ********************************
+ok: [lab3-sensor]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Buscar drop-ins de SSH existentes] ***************************
+ok: [lab3-sensor]
+
+TASK [hardening : Eliminar drop-ins de SSH no autorizados (lista blanca)] ******
+skipping: [lab3-sensor] => (item=01-hardening.conf) 
+skipping: [lab3-sensor] => (item=60-cloudimg-settings.conf) 
+skipping: [lab3-sensor]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab3-sensor]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+ok: [lab3-sensor] => (item=all)
+ok: [lab3-sensor] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - activar] ******************************************
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)] ***
+ok: [lab3-sensor] => (item=22)
+
+TASK [splunk_uf : Verificar que me dieron URL y huella] ************************
+ok: [lab3-sensor] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [splunk_uf : ¿Ya está instalado el forwarder?] ****************************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Descargar el instalador y VERIFICAR su huella SHA-512] *******
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Instalar el paquete] *****************************************
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Permitir que el forwarder lea auth.log (grupo adm, sin ser root)] ***
+ok: [lab3-sensor]
+
+TASK [splunk_uf : ¿Ya tiene usuarios (primer arranque hecho)?] *****************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Semilla de admin aleatoria (24 caracteres, nunca se guarda)] ***
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Carpeta de la app de configuración] **************************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Configuración del cartero (inputs, outputs, web)] ************
+ok: [lab3-sensor] => (item=inputs.conf)
+--- before: /opt/splunkforwarder/etc/apps/lab3_sensor/local/outputs.conf
++++ after: /home/manfred/.ansible/tmp/ansible-local-152899nr96lj6b/tmpy_zhgfwz/outputs.conf.j2
+@@ -3,5 +3,8 @@
+ defaultGroup = gcp_indexer
+ 
+ [tcpout:gcp_indexer]
+-server = 34.61.239.20:9997
++server = 34.61.239.20:9998
+ useACK = true
++useSSL = true
++sslVerifyServerCert = true
++sslCommonNameToCheck = splunk-indexer
+
+changed: [lab3-sensor] => (item=outputs.conf)
+ok: [lab3-sensor] => (item=web.conf)
+
+TASK [splunk_uf : Registrar el forwarder como servicio de systemd] *************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Forwarder encendido y arrancando con la máquina] *************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Firma pública de la CA del laboratorio (para verificar al indexer)] ***
+--- before
++++ after: /home/manfred/lab-pki/ca.pem
+@@ -0,0 +1,25 @@
++-----BEGIN CERTIFICATE-----
++MIIEHTCCAoWgAwIBAgIUA3CtkEwlrUcGLbtgR7prSOgI1/cwDQYJKoZIhvcNAQEL
++BQAwHjEcMBoGA1UEAwwTTWFuZnJlZCBMYWIgUm9vdCBDQTAeFw0yNjEyMTEyMTA0
++MDlaFw0yNzEyMTEyMTA0MDlaMB4xHDAaBgNVBAMME01hbmZyZWQgTGFiIFJvb3Qg
++Q0EwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCn2w1AsnZB1WtW+dI4
++ojPzPcVRcFvBhBgfedJO+0ZMlwA0eh0d8hUtVd3CA42NCT6xkuNDe1sQ3sRFFOQx
++iCZcRyS3NlParMKjh7mMap251Vf33spa5fYJzZ2jxk8Q6E1FxslBj1PQrVceqYLE
++ULeXCaVdSxym1hppMhpTQD44U8WPk/95+xTWIAnO/cxK9x07m4c3jhoPCNhbmrng
++QY30ylMZ1PauQGE69PCKNYNdP/d8iZVemy0FB0wP1hL8814uzwJwFzAgU3mDUKm2
++FOgD9UXcqFO99E9o9RsCKTq3T2deXa+S1n7N1H2WTyOwXrMeoF2BIjZO2ykHpdwQ
++8LPWwtAVEr/4iBNkh4BJFYjT+K6ioRpeDccvU2gvm/rb0vgKi90E3Mv33EL0x7iH
++ql4P4H0CPsyKjrYiTRblls2jSWGSlVImbL/FWi3NciifjrX167Q3LuQ2vuHvGO3O
++zWfOqK6xfubvAKZFJHcIHRdsrn+f/6biTgWDGe0UUFr3jm8CAwEAAaNTMFEwHQYD
++VR0OBBYEFBKch3TpzuhYd/BH39RtZenyKUkbMB8GA1UdIwQYMBaAFBKch3TpzuhY
++d/BH39RtZenyKUkbMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGB
++ABX3lKBqctJtth+03bAsz/NulbdDQfG/tlugitkhkYQG78L8gGR+Sj5h/SJc5JAg
++6rEvLip5nSsgxm4Z43zVLeBjsSSB7ZoYiF2n04bj8RBMmS/rWyjPRCU2U39ePmdo
++vGffWO2vE51ixNJaZQTuYHz4VNm/EP3N6hDDNfSE4H/+b0VA57/y2J0QVtvJHYXm
++KriFm1kLC8YWJ6KMfnhEGz0M1tTDz1SsipaA8ahF/+DslwTvQOaeEgTbucL2eCDk
++iNdCw5OPD0mCxqVmXH9jIYOrAUjIxhS48GBaw4ifVGb35oyrIrWorEF8L4WOSBZW
++sQv6OoI34Um89waLmwHG2Fjy2Lw28ywseiyRh90t6V8+YSorbvk3EZ/EmsHKPcji
++nWWxPvMhuXVA5cYytNNy79IP/8eQKmU+1MHujCrL1v8OgrWxVGKcygudp8Ii39H0
++EcNDBc9MQEkQn+H80Xonl58I96rPoT2TEVu8SELM/rAda0d6WyYqECjH4p0Dv39W
++ZA==
++-----END CERTIFICATE-----
+
+changed: [lab3-sensor]
+
+TASK [splunk_uf : Confiar solo en esa CA para TLS saliente (server.conf)] ******
+--- before
++++ after: /home/manfred/.ansible/tmp/ansible-local-152899nr96lj6b/tmp_lah27ku/server.conf.j2
+@@ -0,0 +1,3 @@
++# Gestionado por Ansible: en quién confía el forwarder para TLS saliente
++[sslConfig]
++sslRootCAPath = /opt/splunkforwarder/etc/auth/lab3-ca.pem
+
+changed: [lab3-sensor]
+
+RUNNING HANDLER [splunk_uf : restart forwarder] ********************************
+changed: [lab3-sensor]
+
+PLAY RECAP *********************************************************************
+lab3-sensor                : ok=25   changed=4    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+

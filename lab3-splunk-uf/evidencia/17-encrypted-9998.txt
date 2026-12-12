@@ -1,0 +1,4 @@
+lab3-sensor | CHANGED | rc=0 >>
+-rw-r--r-- 1 tcpdump tcpdump 24703 Dec 12 15:43 /tmp/p9998.pcap
+--- palabras legibles:
+--- fin

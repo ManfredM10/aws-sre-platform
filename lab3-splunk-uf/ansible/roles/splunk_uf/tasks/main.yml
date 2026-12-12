@@ -83,3 +83,23 @@
     state: started
     enabled: true
     daemon_reload: true
+
+- name: Firma pública de la CA del laboratorio (para verificar al indexer)
+  ansible.builtin.copy:
+    src: "{{ splunk_uf_tls_ca_src }}"
+    dest: "{{ splunk_uf_home }}/etc/auth/lab3-ca.pem"
+    owner: "{{ splunk_uf_user }}"
+    group: "{{ splunk_uf_user }}"
+    mode: "0644"
+  when: splunk_uf_tls
+  notify: restart forwarder
+
+- name: Confiar solo en esa CA para TLS saliente (server.conf)
+  ansible.builtin.template:
+    src: server.conf.j2
+    dest: "{{ splunk_uf_home }}/etc/apps/{{ splunk_uf_app }}/local/server.conf"
+    owner: "{{ splunk_uf_user }}"
+    group: "{{ splunk_uf_user }}"
+    mode: "0644"
+  when: splunk_uf_tls
+  notify: restart forwarder

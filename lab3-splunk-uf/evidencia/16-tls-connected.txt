@@ -1,0 +1,8 @@
+lab3-sensor | CHANGED | rc=0 >>
+ESTAB 0      0         10.0.1.204:41116 34.61.239.20:9998       
+ESTAB 0      0         10.0.1.204:48048 34.61.239.20:9998       
+12-12-2026 15:35:22.800 +0000 INFO  loader [34095 HTTPDispatch] - Setting SSL configuration.
+12-12-2026 15:35:22.800 +0000 INFO  loader [34095 HTTPDispatch] - Server supporting SSL versions=TLS1.2,TLS1.3
+12-12-2026 15:35:22.800 +0000 WARN  X509Verify [34095 HTTPDispatch] - X509 certificate (O=SplunkUser,CN=SplunkServerDefaultCert) should not be used, as it is issued by Splunk's own default Certificate Authority (CA). This puts your Splunk instance at very high-risk of the MITM attack. Either commercial-CA-signed or self-CA-signed certificates must be used; see: <http://docs.splunk.com/Documentation/Splunk/latest/Security/Howtoself-signcertificates>
+12-12-2026 15:35:22.803 +0000 INFO  CertificateData [34095 HTTPDispatch] - channel=HTTPServer, subject="O=SplunkUser,CN=SplunkServerDefaultCert", subjectAltName="", serial=5B01683C66B499A26FA61BB6F2B4B43567109559, notValidBefore=1796848646, notValidAfter=1891456646, issuer="/C=US/ST=CA/L=San Francisco/O=Splunk/CN=SplunkCommonCA/emailAddress=support@splunk.com", sha256-fingerprint=8B:91:5D:6D:2D:D3:AB:09:89:10:C0:3B:25:9C:A3:52:89:5B:F4:01:4F:77:01:03:AF:56:41:4F:FE:F0:21:D6
+12-12-2026 15:35:53.604 +0000 WARN  SSLOptions [34112 DispatchReaper] - server.conf/[search_state]/sslVerifyServerCert is false disabling certificate validation; must be set to "true" for increased security

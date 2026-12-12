@@ -5,3 +5,8 @@ defaultGroup = gcp_indexer
 [tcpout:gcp_indexer]
 server = {{ splunk_uf_indexer }}
 useACK = true
+{% if splunk_uf_tls %}
+useSSL = true
+sslVerifyServerCert = true
+sslCommonNameToCheck = {{ splunk_uf_tls_cn }}
+{% endif %}

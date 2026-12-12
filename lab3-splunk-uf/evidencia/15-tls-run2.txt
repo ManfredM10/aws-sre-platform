@@ -1,0 +1,104 @@
+
+PLAY [Sensor honeypot - hardening + Universal Forwarder (CAMBIO)] **************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab3-sensor]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab3-sensor]
+
+TASK [hardening : Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Banner legal antes del login] ********************************
+ok: [lab3-sensor]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+ok: [lab3-sensor]
+
+TASK [hardening : Buscar drop-ins de SSH existentes] ***************************
+ok: [lab3-sensor]
+
+TASK [hardening : Eliminar drop-ins de SSH no autorizados (lista blanca)] ******
+skipping: [lab3-sensor] => (item=01-hardening.conf) 
+skipping: [lab3-sensor] => (item=60-cloudimg-settings.conf) 
+skipping: [lab3-sensor]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab3-sensor]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+ok: [lab3-sensor] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+ok: [lab3-sensor] => (item=all)
+ok: [lab3-sensor] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - activar] ******************************************
+ok: [lab3-sensor]
+
+TASK [hardening : Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)] ***
+ok: [lab3-sensor] => (item=22)
+
+TASK [splunk_uf : Verificar que me dieron URL y huella] ************************
+ok: [lab3-sensor] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [splunk_uf : ¿Ya está instalado el forwarder?] ****************************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Descargar el instalador y VERIFICAR su huella SHA-512] *******
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Instalar el paquete] *****************************************
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Permitir que el forwarder lea auth.log (grupo adm, sin ser root)] ***
+ok: [lab3-sensor]
+
+TASK [splunk_uf : ¿Ya tiene usuarios (primer arranque hecho)?] *****************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Semilla de admin aleatoria (24 caracteres, nunca se guarda)] ***
+skipping: [lab3-sensor]
+
+TASK [splunk_uf : Carpeta de la app de configuración] **************************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Configuración del cartero (inputs, outputs, web)] ************
+ok: [lab3-sensor] => (item=inputs.conf)
+ok: [lab3-sensor] => (item=outputs.conf)
+ok: [lab3-sensor] => (item=web.conf)
+
+TASK [splunk_uf : Registrar el forwarder como servicio de systemd] *************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Forwarder encendido y arrancando con la máquina] *************
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Firma pública de la CA del laboratorio (para verificar al indexer)] ***
+ok: [lab3-sensor]
+
+TASK [splunk_uf : Confiar solo en esa CA para TLS saliente (server.conf)] ******
+ok: [lab3-sensor]
+
+PLAY RECAP *********************************************************************
+lab3-sensor                : ok=24   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+
