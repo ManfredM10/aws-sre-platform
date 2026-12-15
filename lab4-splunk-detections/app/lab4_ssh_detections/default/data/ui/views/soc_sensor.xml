@@ -1,0 +1,121 @@
+<form version="1.1" theme="dark">
+  <label>SOC - lab3-sensor (SSH honeypot)</label>
+  <description>Ataques SSH contra el sensor en AWS, recibidos en Splunk (GCP) por TLS.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="t">
+      <label>Rango</label>
+      <default>
+        <earliest>-7d@d</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Intentos de login</title>
+      <single>
+        <search>
+          <query><![CDATA[`ssh_events` | search action IN (invalid_user, valid_user_attempt) | stats dc(pid) as intentos]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </single>
+    </panel>
+    <panel>
+      <title>IPs atacantes</title>
+      <single>
+        <search>
+          <query><![CDATA[`ssh_events` | search src_ip=* action IN (invalid_user, valid_user_attempt) | lookup trusted_ips.csv ip AS src_ip OUTPUT descripcion AS confiable | where isnull(confiable) | stats dc(src_ip) as ips]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </single>
+    </panel>
+    <panel>
+      <title>Logins exitosos desde IP no confiable (debe ser 0)</title>
+      <single>
+        <search>
+          <query><![CDATA[index=aws_linux sourcetype=linux_secure sshd "Accepted " | rex "Accepted \S+ for \S+ from (?<src_ip>\d{1,3}(?:\.\d{1,3}){3}) port" | lookup trusted_ips.csv ip AS src_ip OUTPUT descripcion AS confiable | where isnull(confiable) | stats count]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="useColors">1</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x53a051","0xdc4e41"]</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Alertas disparadas</title>
+      <single>
+        <search>
+          <query><![CDATA[index=_audit action=alert_fired ss_name="LAB4*" | stats count]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Actividad SSH por hora</title>
+      <chart>
+        <search>
+          <query><![CDATA[`ssh_events` | search action!=other | timechart span=1h count by action]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.axisTitleX.visibility">collapsed</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Origen de los intentos</title>
+      <map>
+        <search>
+          <query><![CDATA[`ssh_events` | search src_ip=* action IN (invalid_user, valid_user_attempt) | iplocation src_ip | geostats latfield=lat longfield=lon dc(pid) as intentos]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+        <option name="mapping.type">marker</option>
+        <option name="mapping.map.center">(20,0)</option>
+        <option name="mapping.map.zoom">2</option>
+      </map>
+    </panel>
+    <panel>
+      <title>Usuarios probados</title>
+      <table>
+        <search>
+          <query><![CDATA[`ssh_events` | search action IN (invalid_user, valid_user_attempt) user=* | stats dc(pid) as intentos by user action | sort - intentos | head 15]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Top IPs atacantes</title>
+      <table>
+        <search>
+          <query><![CDATA[`ssh_events` | search src_ip=* action IN (invalid_user, valid_user_attempt) | lookup trusted_ips.csv ip AS src_ip OUTPUT descripcion AS confiable | where isnull(confiable) | stats dc(pid) as intentos dc(user) as usuarios earliest(_time) as primero latest(_time) as ultimo by src_ip | iplocation src_ip | eval primero=strftime(primero,"%m-%d %H:%M"), ultimo=strftime(ultimo,"%m-%d %H:%M") | table src_ip Country City intentos usuarios primero ultimo | sort - intentos | head 15]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Alertas recientes</title>
+      <table>
+        <search>
+          <query><![CDATA[index=_audit action=alert_fired ss_name="LAB4*" | eval severidad=case(severity==5,"critical",severity==4,"high",severity==3,"medium",true(),severity) | table _time ss_name severidad | sort - _time | head 20]]></query>
+          <earliest>$t.earliest$</earliest>
+          <latest>$t.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

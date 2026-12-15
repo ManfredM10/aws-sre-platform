@@ -52,3 +52,14 @@
   path for the sensor removed. tcpdump before/after: 55 readable words in 30 s → 0.
 - **Understood:** "configured" and "listening" are different things; check the resource before the config. And a
   pipeline isn't secure because the config says SSL — capture the traffic and look.
+
+## Lab 4 — SSH detections as code (14 Dec 2026)
+- **Built:** macro + 3 scheduled alerts (T1110, T1136.001, T1078) + SOC dashboard, packaged as a Splunk app from this
+  repo. My home IPs are an allowlist kept outside git and added at build time.
+- **Data first:** normalized sshd messages before writing rules. Each attempt logs two lines; counting lines doubles the
+  numbers. Bots only try 7 usernames, mostly cloud defaults.
+- **Broke / fixed:** fixed 1h windows split an attack and hid 12 attempts under the threshold → overlapping windows
+  (every 15 min over 60). Threshold chosen from percentiles, not guessed.
+- **Tested:** fired every alert myself (fake account, real login with a temporary key from Cloud Shell, 25 failed logins).
+- **Understood:** an alert only sees its own window after it exists; and a quiet detection proves nothing until you
+  make it fire.

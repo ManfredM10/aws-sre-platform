@@ -9,3 +9,6 @@ tfplan
 *.lic
 *.License
 *.key
+lab4-splunk-detections/build/
+*.spl
+lab4-splunk-detections/app/lab4_ssh_detections/lookups/trusted_ips.csv
