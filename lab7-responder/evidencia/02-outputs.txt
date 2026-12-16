@@ -1,0 +1,4 @@
+bucket_name = "lab7-ansible-ssm-224796772664-use2"
+instance_id = "i-0816f477e2f252fa7"
+nacl_id = "acl-0ac89b9fe01526f09"
+responder_public_ip = "3.132.45.246"

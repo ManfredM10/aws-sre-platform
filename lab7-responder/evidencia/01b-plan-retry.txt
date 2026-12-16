@@ -1,0 +1,171 @@
+data.aws_vpc.lab: Reading...
+data.aws_caller_identity.me: Reading...
+data.aws_region.current: Reading...
+data.aws_ssm_parameter.ubuntu: Reading...
+aws_ssm_parameter.enforce: Refreshing state... [id=/lab7/enforce]
+aws_iam_role.responder: Refreshing state... [id=lab7-responder]
+data.aws_region.current: Read complete after 0s [id=us-east-2]
+data.aws_caller_identity.me: Read complete after 0s [id=224796772664]
+aws_s3_bucket.ansible: Refreshing state... [id=lab7-ansible-ssm-224796772664-use2]
+data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+aws_iam_instance_profile.responder: Refreshing state... [id=lab7-responder]
+aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=lab7-responder/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+data.aws_vpc.lab: Read complete after 1s [id=vpc-0a232d594eec69535]
+data.aws_subnet.pub_a: Reading...
+aws_security_group.responder: Refreshing state... [id=sg-0d5b0919cc54528cd]
+data.aws_subnet.pub_a: Read complete after 0s [id=subnet-0ee3f2a4cebdf592f]
+data.aws_network_acls.sensor_subnet: Reading...
+aws_vpc_security_group_egress_rule.all_out: Refreshing state... [id=sgr-0254f50f8233211f4]
+data.aws_network_acls.sensor_subnet: Read complete after 1s [id=us-east-2]
+aws_iam_role_policy.responder: Refreshing state... [id=lab7-responder:lab7-responder]
+aws_s3_bucket_public_access_block.ansible: Refreshing state... [id=lab7-ansible-ssm-224796772664-use2]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_eip.responder will be created
+  + resource "aws_eip" "responder" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-2"
+      + tags                 = {
+          + "Name" = "lab7-responder"
+        }
+      + tags_all             = {
+          + "Lab"       = "lab7-responder"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "lab7-responder"
+          + "Project"   = "aws-sre-platform"
+        }
+    }
+
+  # aws_instance.responder will be created
+  + resource "aws_instance" "responder" {
+      + ami                                  = "ami-064e9f551eeaee19a"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "lab7-responder"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0ee3f2a4cebdf592f"
+      + tags                                 = {
+          + "Name" = "lab7-responder"
+        }
+      + tags_all                             = {
+          + "Lab"       = "lab7-responder"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "lab7-responder"
+          + "Project"   = "aws-sre-platform"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0d5b0919cc54528cd",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + instance_id         = (known after apply)
+  + responder_public_ip = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
