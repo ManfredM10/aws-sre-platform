@@ -1,0 +1,9 @@
+---
+- name: Lab 7 responder - hardening + NACL sync service (CHANGE)
+  hosts: all
+  become: true
+  vars:
+    lab7_cert_sha256: "81:0F:7E:58:06:59:39:CA:6B:72:9B:DB:09:26:9E:6F:F6:30:22:28:1E:FF:9D:6D:33:19:95:4B:68:19:E2:4E"
+  roles:
+    - hardening        # same role as Lab 2 and 3; no inbound ports (hardening_ufw_allow_tcp stays empty)
+    - lab7_responder

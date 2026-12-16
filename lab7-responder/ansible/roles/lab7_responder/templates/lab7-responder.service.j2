@@ -1,0 +1,24 @@
+# Managed by Ansible (role lab7_responder)
+[Unit]
+Description=Lab 7 responder: sync the Splunk block list into the sensor subnet NACL
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/lab7-responder
+TimeoutStartSec=60
+# Runs as a throwaway user with no access to the rest of the system
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+SystemCallArchitectures=native

@@ -1,0 +1,93 @@
+
+PLAY [Lab 7 responder - hardening + NACL sync service (CHANGE)] ****************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab7-responder]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab7-responder]
+
+TASK [hardening : Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)] ***
+changed: [lab7-responder]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+changed: [lab7-responder]
+
+TASK [hardening : Banner legal antes del login] ********************************
+changed: [lab7-responder]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+changed: [lab7-responder]
+
+TASK [hardening : Buscar drop-ins de SSH existentes] ***************************
+ok: [lab7-responder]
+
+TASK [hardening : Eliminar drop-ins de SSH no autorizados (lista blanca)] ******
+skipping: [lab7-responder] => (item=01-hardening.conf) 
+skipping: [lab7-responder] => (item=60-cloudimg-settings.conf) 
+skipping: [lab7-responder]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab7-responder]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+changed: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+changed: [lab7-responder] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+changed: [lab7-responder] => (item=all)
+changed: [lab7-responder] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab7-responder]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab7-responder]
+
+TASK [hardening : Firewall - activar] ******************************************
+changed: [lab7-responder]
+
+TASK [hardening : Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)] ***
+skipping: [lab7-responder]
+
+TASK [lab7_responder : Check required variables] *******************************
+ok: [lab7-responder] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [lab7_responder : Build the protected list (static + my home IPs from the local allowlist)] ***
+ok: [lab7-responder]
+
+TASK [lab7_responder : Python AWS SDK] *****************************************
+ok: [lab7-responder]
+
+TASK [lab7_responder : Responder script] ***************************************
+changed: [lab7-responder]
+
+TASK [lab7_responder : Responder config (no secrets in here; the token stays in SSM)] ***
+changed: [lab7-responder]
+
+TASK [lab7_responder : systemd service and timer] ******************************
+changed: [lab7-responder] => (item=lab7-responder.service)
+changed: [lab7-responder] => (item=lab7-responder.timer)
+
+TASK [lab7_responder : Apply systemd changes before enabling the timer] ********
+
+RUNNING HANDLER [hardening : restart ssh] **************************************
+changed: [lab7-responder]
+
+RUNNING HANDLER [lab7_responder : reload systemd] ******************************
+ok: [lab7-responder]
+
+TASK [lab7_responder : Timer enabled and running (every 2 minutes)] ************
+changed: [lab7-responder]
+
+PLAY RECAP *********************************************************************
+lab7-responder             : ok=22   changed=12   unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

@@ -1,0 +1,17 @@
+---
+lab7_region: us-east-2
+lab7_nacl_id: ""            # from terraform output (inventory)
+lab7_splunk_host: 136.113.242.69
+lab7_splunk_port: 8089
+lab7_kv_path: /servicesNS/nobody/lab4_ssh_detections/storage/collections/data/lab7_block_list
+lab7_cert_sha256: ""        # SHA-256 of the search head's 8089 certificate (pin)
+lab7_rule_min: 10
+lab7_rule_max: 19
+lab7_max_blocks: 10
+# Never block these: Splunk servers, my own AWS IPs. My home IPs are added from ~/.lab4/trusted_ips.csv.
+lab7_protected_static:
+  - 34.61.239.20/32    # splunk-indexer
+  - 136.113.242.69/32  # splunk-search-head
+  - 3.131.211.246/32   # lab3-sensor
+  - 3.132.45.246/32    # lab7-responder
+lab7_trusted_csv: "{{ lookup('env', 'HOME') }}/.lab4/trusted_ips.csv"

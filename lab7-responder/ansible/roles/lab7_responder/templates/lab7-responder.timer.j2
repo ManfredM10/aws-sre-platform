@@ -1,0 +1,11 @@
+# Managed by Ansible (role lab7_responder)
+[Unit]
+Description=Run lab7-responder every 2 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

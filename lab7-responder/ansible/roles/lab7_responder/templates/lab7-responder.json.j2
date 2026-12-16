@@ -1,0 +1,14 @@
+{
+  "region": "{{ lab7_region }}",
+  "nacl_id": "{{ lab7_nacl_id }}",
+  "splunk_host": "{{ lab7_splunk_host }}",
+  "splunk_port": {{ lab7_splunk_port }},
+  "kv_path": "{{ lab7_kv_path }}",
+  "cert_sha256": "{{ lab7_cert_sha256 | replace(':', '') | lower }}",
+  "token_param": "/lab7/splunk_token",
+  "enforce_param": "/lab7/enforce",
+  "rule_min": {{ lab7_rule_min }},
+  "rule_max": {{ lab7_rule_max }},
+  "max_blocks": {{ lab7_max_blocks }},
+  "protected": {{ lab7_protected | to_json }}
+}

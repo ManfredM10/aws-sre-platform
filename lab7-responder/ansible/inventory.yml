@@ -1,0 +1,11 @@
+all:
+  hosts:
+    lab7-responder:
+      ansible_host: i-0816f477e2f252fa7
+  vars:
+    ansible_connection: amazon.aws.aws_ssm
+    ansible_aws_ssm_region: us-east-2
+    ansible_aws_ssm_bucket_name: lab7-ansible-ssm-224796772664-use2
+    ansible_aws_ssm_s3_addressing_style: virtual
+    ansible_python_interpreter: /usr/bin/python3
+    lab7_nacl_id: acl-0ac89b9fe01526f09

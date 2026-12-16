@@ -1,0 +1,59 @@
+---
+- name: Check required variables
+  ansible.builtin.assert:
+    that:
+      - lab7_nacl_id is match('^acl-[0-9a-f]+$')
+      - lab7_cert_sha256 | replace(':', '') | length == 64
+    fail_msg: "lab7_nacl_id or lab7_cert_sha256 missing"
+
+- name: Build the protected list (static + my home IPs from the local allowlist)
+  ansible.builtin.set_fact:
+    lab7_protected: >-
+      {{ lab7_protected_static
+         + (lookup('file', lab7_trusted_csv).splitlines()[1:]
+            | map('split', ',') | map('first') | map('trim')
+            | select('match', '^[0-9.]+$') | map('regex_replace', '$', '/32') | list) }}
+
+- name: Python AWS SDK
+  ansible.builtin.apt:
+    name: python3-boto3
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Responder script
+  ansible.builtin.copy:
+    src: lab7_responder.py
+    dest: /usr/local/bin/lab7-responder
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Responder config (no secrets in here; the token stays in SSM)
+  ansible.builtin.template:
+    src: lab7-responder.json.j2
+    dest: /etc/lab7-responder.json
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: systemd service and timer
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - lab7-responder.service
+    - lab7-responder.timer
+  notify: reload systemd
+
+- name: Apply systemd changes before enabling the timer
+  ansible.builtin.meta: flush_handlers
+
+- name: Timer enabled and running (every 2 minutes)
+  ansible.builtin.systemd_service:
+    name: lab7-responder.timer
+    state: started
+    enabled: true
