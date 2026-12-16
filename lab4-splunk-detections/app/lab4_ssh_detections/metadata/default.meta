@@ -1,3 +1,10 @@
 []
 access = read : [ * ], write : [ admin ]
 export = none
+
+# Only admin and the responder role can read the block list
+[collections/lab7_block_list]
+access = read : [ admin, lab7_responder ], write : [ admin ]
+
+[transforms/lab7_block_list]
+access = read : [ admin, lab7_responder ], write : [ admin ]
