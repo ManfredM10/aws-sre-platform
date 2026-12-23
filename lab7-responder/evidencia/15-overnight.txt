@@ -1,0 +1,3 @@
+lab7-responder | CHANGED | rc=0 >>
+--- corridas desde las 08:00 UTC:
+256

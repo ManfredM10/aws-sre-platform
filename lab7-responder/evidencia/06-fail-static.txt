@@ -1,0 +1,11 @@
+[ERROR]: Task failed: Module failed: The command exited with a non-zero return code.
+Origin: <adhoc 'shell' task>
+
+{'action': 'shell', 'args': {'_raw_params': 'sed -i \'s/"cert_sha256": "81/"cert_sha256": "00/\' [...]
+
+lab7-responder | FAILED | rc=1 >>
+  "cert_sha256": "000f7e58065939ca6b729bdb09269e6ff63022281eff9d6d3319954b6819e24e",Job for lab7-responder.service failed because the control process exited with error code.
+See "systemctl status lab7-responder.service" and "journalctl -xeu lab7-responder.service" for details.The command exited with a non-zero return code.
+lab7-responder | CHANGED | rc=0 >>
+{"level": "ERROR", "msg": "could not read block list, NACL left unchanged", "error": "certificate pin mismatch (got 810f7e58065939ca6b729bdb09269e6ff63022281eff9d6d3319954b6819e24e)"}
+lab7-responder.service: Main process exited, code=exited, status=2/INVALIDARGUMENT

@@ -1,0 +1,7 @@
+lab7-responder | CHANGED | rc=0 >>
+{"level": "INFO", "msg": "sync", "mode": "true", "desired": ["34.26.16.251/32", "34.138.248.154/32", "35.237.179.166/32"], "current": ["34.138.248.154/32", "34.26.16.251/32", "35.237.179.166/32"], "would_add": [], "would_remove": []}
+{"level": "INFO", "msg": "sync", "mode": "true", "desired": ["34.26.16.251/32", "34.138.248.154/32", "35.237.179.166/32"], "current": ["34.138.248.154/32", "34.26.16.251/32", "35.237.179.166/32"], "would_add": [], "would_remove": []}
+{"level": "INFO", "msg": "sync", "mode": "clear", "desired": [], "current": ["34.138.248.154/32", "34.26.16.251/32", "35.237.179.166/32"], "would_add": [], "would_remove": ["34.138.248.154/32", "34.26.16.251/32", "35.237.179.166/32"]}
+{"level": "INFO", "msg": "unblocked", "cidr": "35.237.179.166/32", "rule": 10}
+{"level": "INFO", "msg": "unblocked", "cidr": "34.138.248.154/32", "rule": 11}
+{"level": "INFO", "msg": "unblocked", "cidr": "34.26.16.251/32", "rule": 12}

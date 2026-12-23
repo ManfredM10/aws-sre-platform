@@ -1,0 +1,3 @@
+lab7-responder | CHANGED | rc=0 >>
+{"level": "INFO", "msg": "sync", "mode": "true", "desired": ["35.237.179.166/32"], "current": [], "would_add": ["35.237.179.166/32"], "would_remove": []}
+{"level": "INFO", "msg": "blocked", "cidr": "35.237.179.166/32", "rule": 10}

@@ -63,3 +63,14 @@
 - **Tested:** fired every alert myself (fake account, real login with a temporary key from Cloud Shell, 25 failed logins).
 - **Understood:** an alert only sees its own window after it exists; and a quiet detection proves nothing until you
   make it fire.
+
+## Lab 7 — automatic response: Splunk block list → AWS NACL (16–23 Dec 2026)
+- **Built:** Splunk keeps a block list (KV store, 24 h expiry, allowlist, max 10). A responder in AWS with no inbound
+  ports reads it every 2 min over HTTPS with a least-privilege token and syncs DENY rules into the sensor's NACL.
+- **Safety first:** dry-run by default, kill switch (`false` / `true` / `clear`), certificate pinning, fail static,
+  protected IPs, IAM limited to one NACL, sandboxed systemd service.
+- **Proved it:** fake fingerprint → refused and changed nothing; full loop with no hands: attack → block in 3 min 34 s;
+  from the attacker's side the banner turned into `Connection timed out`.
+- **Understood:** IP blocking is a speed bump, not a wall. Cloud Shell changed IP three times and got past each block.
+- **Bug in my own logic:** expiry counted from the last search run that still saw the IP, not from its last attempt,
+  so blocks lasted ~25 h instead of 24. Found it by reading the timestamps (all ending in :00). Fixed with `max(_time)`.

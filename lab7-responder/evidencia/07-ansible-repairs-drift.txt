@@ -1,0 +1,99 @@
+
+PLAY [Lab 7 responder - hardening + NACL sync service (CHANGE)] ****************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab7-responder]
+
+TASK [hardening : Instalar paquetes de seguridad] ******************************
+ok: [lab7-responder]
+
+TASK [hardening : Que el sistema cree /run/sshd en cada arranque (persistente, vía systemd-tmpfiles)] ***
+ok: [lab7-responder]
+
+TASK [hardening : Asegurar la carpeta de trabajo de sshd (la necesita sshd -t)] ***
+ok: [lab7-responder]
+
+TASK [hardening : Banner legal antes del login] ********************************
+ok: [lab7-responder]
+
+TASK [hardening : Configuración endurecida de SSH (drop-in que gana a 50-cloud-init)] ***
+ok: [lab7-responder]
+
+TASK [hardening : Buscar drop-ins de SSH existentes] ***************************
+ok: [lab7-responder]
+
+TASK [hardening : Eliminar drop-ins de SSH no autorizados (lista blanca)] ******
+skipping: [lab7-responder] => (item=01-hardening.conf) 
+skipping: [lab7-responder] => (item=60-cloudimg-settings.conf) 
+skipping: [lab7-responder]
+
+TASK [hardening : Actualizaciones de seguridad automáticas] ********************
+ok: [lab7-responder]
+
+TASK [hardening : Parámetros de red del kernel (sysctl)] ***********************
+ok: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+ok: [lab7-responder] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+
+TASK [hardening : Alinear el sysctl de ufw con la línea base (evita flapping de log_martians)] ***
+ok: [lab7-responder] => (item=all)
+ok: [lab7-responder] => (item=default)
+
+TASK [hardening : Firewall - denegar todo lo entrante] *************************
+ok: [lab7-responder]
+
+TASK [hardening : Firewall - permitir lo saliente (SSM y apt lo necesitan)] ****
+ok: [lab7-responder]
+
+TASK [hardening : Firewall - activar] ******************************************
+ok: [lab7-responder]
+
+TASK [hardening : Firewall - permitir puertos TCP entrantes explícitos (vacío por defecto)] ***
+skipping: [lab7-responder]
+
+TASK [lab7_responder : Check required variables] *******************************
+ok: [lab7-responder] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [lab7_responder : Build the protected list (static + my home IPs from the local allowlist)] ***
+ok: [lab7-responder]
+
+TASK [lab7_responder : Python AWS SDK] *****************************************
+ok: [lab7-responder]
+
+TASK [lab7_responder : Responder script] ***************************************
+ok: [lab7-responder]
+
+TASK [lab7_responder : Responder config (no secrets in here; the token stays in SSM)] ***
+--- before: /etc/lab7-responder.json
++++ after: /home/manfred/.ansible/tmp/ansible-local-1280569nqchh_54/tmpatwpz1pf/lab7-responder.json.j2
+@@ -4,7 +4,7 @@
+   "splunk_host": "136.113.242.69",
+   "splunk_port": 8089,
+   "kv_path": "/servicesNS/nobody/lab4_ssh_detections/storage/collections/data/lab7_block_list",
+-  "cert_sha256": "000f7e58065939ca6b729bdb09269e6ff63022281eff9d6d3319954b6819e24e",
++  "cert_sha256": "810f7e58065939ca6b729bdb09269e6ff63022281eff9d6d3319954b6819e24e",
+   "token_param": "/lab7/splunk_token",
+   "enforce_param": "/lab7/enforce",
+   "rule_min": 10,
+
+changed: [lab7-responder]
+
+TASK [lab7_responder : systemd service and timer] ******************************
+ok: [lab7-responder] => (item=lab7-responder.service)
+ok: [lab7-responder] => (item=lab7-responder.timer)
+
+TASK [lab7_responder : Apply systemd changes before enabling the timer] ********
+
+TASK [lab7_responder : Timer enabled and running (every 2 minutes)] ************
+ok: [lab7-responder]
+
+PLAY RECAP *********************************************************************
+lab7-responder             : ok=20   changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

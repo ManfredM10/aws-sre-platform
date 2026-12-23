@@ -1,0 +1,3 @@
+lab7-responder | CHANGED | rc=0 >>
+2026-12-22T18:04:22+00:00 ip-10-0-1-93 lab7-responder[53178]: {"level": "INFO", "msg": "blocked", "cidr": "35.237.179.166/32", "rule": 10}
+2026-12-22T18:10:33+00:00 ip-10-0-1-93 lab7-responder[53256]: {"level": "INFO", "msg": "blocked", "cidr": "34.138.248.154/32", "rule": 11}
